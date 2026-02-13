@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mishiii ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; --dark: #590d22; --gold: #ffb703; }
+        body { background: var(--bg); font-family: 'Poppins', sans-serif; text-align: center; color: var(--dark); margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* Navigation */
+        .page { display: none; padding: 20px; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; }
+        .active { display: flex !important; animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* Step 1: Login Box */
+        .card { background: white; max-width: 450px; width: 90%; padding: 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); border: 3px solid #ffb3c1; position: relative; }
+        input { width: 80%; padding: 15px; margin: 20px 0; border: 2px solid var(--pink); border-radius: 15px; font-size: 18px; outline: none; text-align: center; color: var(--pink); font-weight: bold; transition: 0.3s; }
+        input:focus { box-shadow: 0 0 15px var(--pink); }
+
+        .btn-main { background: var(--pink); color: white; border: none; padding: 15px 40px; border-radius: 30px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        .btn-main:hover { transform: translateY(-3px) scale(1.05); background: #ef233c; }
+
+        /* Step 3: Photo Cards */
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; width: 100%; margin: 20px auto; padding: 20px; }
+        .photo-card { background: white; padding: 15px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.4s; }
+        .photo-card:hover { transform: translateY(-10px) rotate(0deg) !important; z-index: 10; }
+        .photo-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 15px; background: #ffe5ec; }
+        .quote-box { margin-top: 15px; padding: 12px; border: 2px dashed #ffcad4; border-radius: 12px; font-style: italic; background: #fffafb; font-size: 15px; color: #800f2f; }
+
+        /* Step 4: Love Letter Paper */
+        .letter-paper { background: #fff; max-width: 650px; padding: 50px; text-align: left; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; border-left: 12px solid var(--pink); line-height: 2; font-size: 19px; }
+
+        /* Animations */
+        .heart-rain { position: fixed; top: -10%; font-size: 24px; z-index: 9999; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Final Actions */
+        .final-actions { margin-top: 40px; height: 150px; width: 100%; position: relative; }
+        #no-btn { position: absolute; background: #6c757d; white-space: nowrap; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--pink); margin-bottom: 10px; }
+        p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src=" https://files.catbox.moe/vkuy4u.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page active">
+        <div class="card">
+            <h1>Hi Mishiii ❤️</h1>
+            <p id="timer" style="color: var(--pink); font-weight: bold;"></p>
+            <p> UP ki badmosh 😂aage Jane ke liye pswd daalo?</p>
+            <input type="password" id="passInput" placeholder="Enter Password">
+            <br>
+            <button class="btn-main" onclick="checkPass()">Unlock Journey 🔓</button>
+            <p id="errorMsg" style="color: #d00000; font-size: 14px; margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Love Quiz For You 🧠</h1>
+        <div class="card" style="text-align: left;">
+            <p><b>1. Hum first time kaha mile the ?</b></p>
+            <input type="text" id="q1" placeholder="Type here...">
+            <p><b>2. Aapko mera kaunsa nickname pasand hai?</b></p>
+            <input type="text" id="q2" placeholder="Type here...">
+            <p><b>3. Ap mujhse pyaar kyu karti ho ?</b></p>
+            <input type="text" id="q3" placeholder="Type here...">
+            <center><button class="btn-main" onclick="showPage('page3')">Next: See Memories ➡️</button></center>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>Memories with Mishiii ✨</h1>
+        <div class="photo-grid">
+            <div class="photo-card" style="transform: rotate(-2deg);"><img src="https://i.postimg.cc/7L81PMXs/Screenshot-2026-02-12-23-14-02-16-4caff22ec4358dc14ab52e4afd24923b.jpg"><div class="quote-box">"Yeh chaand sa roshan chera baalo ka rang sunhera kaise dekhu Teri aankhe aankonpar chasmo ka pehra😂❤️"</div></div>
+            <div class="photo-card" style="transform: rotate(2deg);"><img src="https://i.postimg.cc/gJBnjGdQ/Screenshot-2026-01-26-13-25-20-02-eddf4f9f53046a41ef77b5dcb8c3a32a.jpg"><div class="quote-box">"oiii spideee apne mujhe apne jaal mai fasa liya hai 😭😩par mai or fasna chahta hu👀.."</div></div>
+            <div class="photo-card" style="transform: rotate(-1deg);"><img src="https://i.postimg.cc/6pjT6dKH/Screenshot-2026-01-04-01-54-32-57-eddf4f9f53046a41ef77b5dcb8c3a32a.jpg"><div class="quote-box">"Science is soo fake .....they say sun is the hottest thing but is obviously u 👀😩"</div></div>
+            <div class="photo-card" style="transform: rotate(3deg);"><img src="https://i.postimg.cc/3NfJrh5d/Screenshot-2026-01-12-21-45-42-65-eddf4f9f53046a41ef77b5dcb8c3a32a.jpg"><div class="quote-box">"Are u pencil ? ...... cause u look like apsara 🎀😚"</div></div>
+            <div class="photo-card" style="transform: rotate(-3deg);"><img src="https://i.postimg.cc/pLF8SGzw/Screenshot-2026-01-26-13-25-27-49-eddf4f9f53046a41ef77b5dcb8c3a32a.jpg"><div class="quote-box">"When life nikal rhi thi mera paseena .....ur smile was the only reason I wanted to jeena 😂👉👈"</div></div>
+            <div class="photo-card" style="transform: rotate(1deg);"><img src="https://i.postimg.cc/4N3jptVZ/Elegant-Red-White-Rose-Bouquet-1730181637213.webp"><div class="quote-box">"Yeh phool meri pyaari si phool ke liye ✨🫶"</div></div>
+            <div class="photo-card" style="transform: rotate(-2deg);"><img src="https://i.postimg.cc/fyy5ScpN/2f38c9545a13a6dcc7d22654d74c36e1.jpg"><div class="quote-box">" AP mera fyada utha lo 😂👀✨"</div></div>
+            <div class="photo-card" style="transform: rotate(2deg);"><img src="https://i.postimg.cc/vTC71p5L/Screenshot-2026-02-11-23-01-31-04-4caff22ec4358dc14ab52e4afd24923b.jpg"><div class="quote-box">"aise na mujhe tum dekho warna tumhe tumse he chura lunga 😂❤️"</div></div>
+        </div>
+        <button class="btn-main" onclick="showPage('page4')" style="margin: 40px 0;">Read My Message 💌</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>From My Heart 💌</h1>
+        <div class="letter-paper">
+            <p><b>Dearest Mishiii,</b><br><br>
+             myy babyy gurll 🎀. This is only for u , I'm jst want to say I Loveee uu soo muchhhh 💗.<br><br>
+             Why i lovee u ? ( reasons 👇)
+             There are millions of reasons to lovee uu <br>
+             1. I like it when u smile. but I love it when I'm the reason 😚<br>
+             2. Being loved by u is the most beautiful thing that has happened to me 😭<br>
+             3. u are my heaven on earth 🫶✨<br>
+             4. u never judge me 🥺<br>
+             5. how can i IA_GH without U ?<br>
+                 how can I H_G without U ? <br>
+                 how can I F_N without U ?<br>
+                 how can I have a F_TURE without U ? <br>
+                 my SO_L is incomplete without U 😩🎀<br>
+           
+         
+             
+            <b>A Short letter:</b><br>
+              I was just sitting here thinking about you, and I realized I couldn’t keep all these happy thoughts to myself.
+              I don’t say it enough, but you make my world a whole lot brighter. Whether we’re talking for hours or just sitting in silence, everything feels "right" when you’re around. You have this amazing way of making me smile without even trying, and honestly? It’s my favorite thing ever.
+             Thank you for being exactly who you are. You’re my favorite person to talk to, my favorite distraction, and my favorite reason to look at my phone and grin like an idiot.,<br>
+               
+               
+               
+            U are the poetry,<br>
+            Written by God himself ✨🤌<br>
+            And I was the reader..... falling for every line .<br>
+             
+             
+             
+             
+            Humesha mere saath rehna. ❤️</<p>
+        </div>
+        <button class="btn-main" onclick="showPage('page5')">The Last Question... 💍</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h1 style="font-size: 4rem;">Will you be my Valentine forever? ❤️</h1>
+        <div class="final-actions">
+            <button class="btn-main" style="background: #28a745; position: relative; z-index: 100;" onclick="celebrate()">YES! 😍</button>
+            <button id="no-btn" class="btn-main" onmouseover="moveNo()" onclick="moveNo()">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Password Lock
+        function checkPass() {
+            const p = document.getElementById('passInput').value;
+            if(p === "24052011") {
+                showPage('page2');
+                document.getElementById('bgMusic').play().catch(() => {});
+                startHeartRain();
+            } else {
+                const msgs = ["Arey! Mai gussa ho jaunga ab!😤", "Wrong Password, Cutie!", "Wrong pasword ! No chocolate for u😂", "Mere se pitna hai kya👊?"];
+                document.getElementById('errorMsg').innerText = msgs[Math.floor(Math.random()*msgs.length)];
+            }
+        }
+
+        // 2. Navigation
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // 3. Heart Rain Effect
+        function startHeartRain() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.classList.add('heart-rain');
+                h.innerHTML = ['❤️','💖','💗','💘','🌸'][Math.floor(Math.random()*5)];
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.animationDuration = Math.random() * 2 + 3 + 's';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 5000);
+            }, 300);
+        }
+
+        // 4. Moving NO Button
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 5. Final Celebration
+        function celebrate() {
+            alert("I Knew It! ❤️ I Love You Infinite, Mishiii! Happy Valentine's Day!");
+            for(let i=0; i<30; i++) setTimeout(startHeartRain, i*50);
+        }
+
+        // 6. Countdown Timer
+        setInterval(() => {
+            const diff = new Date("Feb 14, 2026 00:00:00") - new Date();
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            document.getElementById("timer").innerHTML = `Surprise Unlocks in: ${d}d ${h}h ${m}m`;
+        }, 1000);
+    </script>
+</body>
+</html>
